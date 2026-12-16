@@ -1,0 +1,15 @@
+diff --git a/packages/chat-core/src/quri_chat_core/infrastructure/pydantic_ai_engine.py b/packages/chat-core/src/quri_chat_core/infrastructure/pydantic_ai_engine.py
+index 697432e..01abfb3 100644
+--- a/packages/chat-core/src/quri_chat_core/infrastructure/pydantic_ai_engine.py
++++ b/packages/chat-core/src/quri_chat_core/infrastructure/pydantic_ai_engine.py
+@@ -173,6 +173,10 @@ _ANSWER_RULES = (
+     "and mention the course or lecture name in your response.\n"
+     "When the keyword_search or vector_search tool is available, always use it before answering "
+     "to reference relevant course material.\n"
++    "If the search results do not contain the specific fact the question asks for (such as a "
++    "command, date, number, or what each compared lecture covers), search again with different "
++    "keywords or with vector_search, searching each compared lecture separately, before saying "
++    "that the materials do not cover it.\n"
+     "If no relevant information is found in course materials, say so clearly, then you may "
+     "answer using general knowledge when the question can be answered safely. In that case, "
+     "make clear in the response that the answer is a general-knowledge supplement and not "
